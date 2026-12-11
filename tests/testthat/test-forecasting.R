@@ -12,7 +12,9 @@ test_that("Simulated data input works", {
   results <- runAnalysis("Forecasting", "debug.csv", options)
 
 	snapshotTableNode <- results[["results"]][["coefTable"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "simulated-data-input-works")
+	# The seeded Windows and Linux fits differ by 1.6e-8 relatively at MA(1)'s p-value.
+	jaspTools::expect_snapshot_table(snapshotTableNode, "simulated-data-input-works",
+	                                 columns = list(p = list(rtol = 2e-8)))
 
 	plotName <- results[["results"]][["dataPlot"]][["data"]]
 	testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
