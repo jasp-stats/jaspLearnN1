@@ -1,0 +1,102 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "SE": 0.14908186099385595,
+      "coefficients": "AR(1)",
+      "estimate": 1.416082225983899,
+      "lower": 1.1201570707785231,
+      "p": 1.7763568394002505e-15,
+      "t": 9.49868895212047,
+      "upper": 1.7120073811892749
+    },
+    {
+      ".isNewGroup": false,
+      "SE": 0.09807496392135776,
+      "coefficients": "AR(2)",
+      "estimate": -0.5849112267558978,
+      "lower": -0.7795884914929239,
+      "p": 4.0947148338688066e-08,
+      "t": -5.963919876890435,
+      "upper": -0.39023396201887167
+    },
+    {
+      ".isNewGroup": true,
+      "SE": 0.15168361592056986,
+      "coefficients": "MA(1)",
+      "estimate": -0.7705342315986021,
+      "lower": -1.0716238295159313,
+      "p": 1.855837913344871e-06,
+      "t": -5.079877789847108,
+      "upper": -0.4694446336812729
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "An ARIMA(2, 1, 1) model was fitted. No mean or drift term was included. Automatic selection used AICc, with KPSS tests as the default differencing rule."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Coefficient p-values and confidence intervals use an approximate t reference with the number of used observations minus the number of coefficients as degrees of freedom. This is not a validated small-sample correction; results condition on the fitted model."
+    }
+  ],
+  "name": "coefTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficients",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SE",
+        "title": "Standard Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "t",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Coefficients"
+}
