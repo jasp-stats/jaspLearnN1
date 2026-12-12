@@ -15,11 +15,17 @@ test_that("Network specification works", {
       connectionTo = "C", connectionStrength = 0.5), list(connectionFrom = "C",
       connectionTo = "B", connectionStrength = -0.5)), name = "Time 2",
       plotNetwork = TRUE, centrality = TRUE))
-  # Explicit nested defaults keep this regression independent of QML parsing.
+  # Distinct row identities preserve the problems and connections when QML binds the fixture.
+  for (i in seq_along(options$problems)) {
+    options$problems[[i]]$value <- as.character(i)
+    options$problems[[i]]$problemSeverityRated <- TRUE
+  }
   options$connectionList <- lapply(options$connectionList, function(occasion) {
     occasion$allConnections <- FALSE
     occasion$allConnectionStrengths <- list()
     occasion$edgeWeightTable <- FALSE
+    for (i in seq_along(occasion$connections))
+      occasion$connections[[i]]$value <- as.character(i)
     occasion
   })
   set.seed(1)

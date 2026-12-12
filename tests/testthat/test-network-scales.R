@@ -7,12 +7,12 @@
   options$networkSeverityMaximum <- maximum
   options$networkConnectionMaximum <- maximum
   options$problems <- list(
-    list(problemName = "A", problemSeverity = .25, problemSeverityRated = TRUE),
-    list(problemName = "B", problemSeverity = 0, problemSeverityRated = FALSE),
-    list(problemName = "C", problemSeverity = 0, problemSeverityRated = TRUE))
+    list(value = "A", problemName = "A", problemSeverity = .25, problemSeverityRated = TRUE),
+    list(value = "B", problemName = "B", problemSeverity = 0, problemSeverityRated = FALSE),
+    list(value = "C", problemName = "C", problemSeverity = 0, problemSeverityRated = TRUE))
   options$connectionList <- list(list(name = "Assessment", allConnections = FALSE,
-    connections = list(list(connectionFrom = "A", connectionTo = "B", connectionStrength = -.7),
-      list(connectionFrom = "B", connectionTo = "C", connectionStrength = 0)),
+    connections = list(list(value = "1", connectionFrom = "A", connectionTo = "B", connectionStrength = -.7),
+      list(value = "2", connectionFrom = "B", connectionTo = "C", connectionStrength = 0)),
     allConnectionStrengths = list(), plotNetwork = TRUE, centrality = TRUE, edgeWeightTable = TRUE))
   options
 }

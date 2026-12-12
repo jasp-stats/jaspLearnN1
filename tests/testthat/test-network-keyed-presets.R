@@ -1,18 +1,19 @@
 .netKeyFunction <- function(name) getFromNamespace(name, "jaspLearnN1")
 
-.netKeyRows <- function() {
+.netKeyRows <- function(selfStrength = Inf) {
   list(list(value = "B", targets = list(list(value = "A", connectionStrength = -.3),
-                                       list(value = "B", connectionStrength = Inf))),
+                                       list(value = "B", connectionStrength = selfStrength))),
        list(value = "A", targets = list(list(value = "B", connectionStrength = .7),
-                                       list(value = "A", connectionStrength = Inf))))
+                                       list(value = "A", connectionStrength = selfStrength))))
 }
 
 .netKeyOptions <- function(rows = .netKeyRows()) {
   options <- jaspTools::analysisOptions("Network")
   options$enableIntroText <- FALSE
   options$networkSavePath <- ""
-  options$problems <- list(list(problemName = "A", problemSeverity = .8),
-                           list(problemName = "B", problemSeverity = .2))
+  options$problems <- list(
+    list(value = "1", problemName = "A", problemSeverity = .8, problemSeverityRated = TRUE),
+    list(value = "2", problemName = "B", problemSeverity = .2, problemSeverityRated = TRUE))
   options$connectionList <- list(list(name = "Assessment", allConnections = TRUE,
     allConnectionStrengths = rows, connections = list(), plotNetwork = FALSE,
     centrality = TRUE, edgeWeightTable = TRUE))
@@ -23,6 +24,8 @@ test_that("native-shaped keyed matrices follow identities despite independent ro
   options <- .netKeyOptions()
   expect_true(.netKeyFunction(".ln1NetEdgelistReady")(options$connectionList[[1]], c("A", "B")))
   expect_null(.netKeyFunction(".ln1NetValidateOptions")(options))
+  # The form range-checks every rating, including the hidden self-connections.
+  options$connectionList[[1]]$allConnectionStrengths <- .netKeyRows(selfStrength = 0)
   result <- jaspTools::runAnalysis("Network", NULL, options, view = FALSE)
   expect_identical(result$status, "complete")
   table <- result$results$edgeWeightTableContainer$collection$edgeWeightTableContainer_Assessment

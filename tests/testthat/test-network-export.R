@@ -6,6 +6,8 @@
   if (is.null(connections)) connections <- list(
     list(connectionFrom = "A", connectionTo = "B", connectionStrength = .5),
     list(connectionFrom = "B", connectionTo = "C", connectionStrength = 0))
+  for (i in seq_along(connections))
+    connections[[i]]$value <- as.character(i)
   list(name = name, connections = connections, allConnections = FALSE,
        allConnectionStrengths = list(), plotNetwork = TRUE,
        centrality = TRUE, edgeWeightTable = TRUE)
@@ -18,9 +20,10 @@
   options$networkExportRequest <- FALSE
   options$networkExportSession <- "native-export-test"
   options$plotLayout <- "linear"
-  options$problems <- list(list(problemName = "A", problemSeverity = .8),
-                           list(problemName = "B", problemSeverity = .2),
-                           list(problemName = "C", problemSeverity = .5))
+  options$problems <- list(
+    list(value = "1", problemName = "A", problemSeverity = .8, problemSeverityRated = TRUE),
+    list(value = "2", problemName = "B", problemSeverity = .2, problemSeverityRated = TRUE),
+    list(value = "3", problemName = "C", problemSeverity = .5, problemSeverityRated = TRUE))
   options$connectionList <- list(.netExportAssessment())
   options
 }

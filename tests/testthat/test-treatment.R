@@ -9,10 +9,10 @@ test_that("Simulated data input works", {
   options$coefficientsTable <- TRUE
   options$autocorrelationTable <- TRUE
   options$plotData <- options$plotAnalysis <- TRUE
-  options$simPhaseEffects <- list(list(simPhaseName = "pre", simPhaseEffectSimple = 0, simPhaseEffectInteraction = 0,
-      simPhaseEffectN = 20), list(simPhaseName = "treat", simPhaseEffectSimple = 5,
+  options$simPhaseEffects <- list(list(value = "1", simPhaseName = "pre", simPhaseEffectSimple = 0, simPhaseEffectInteraction = 0,
+      simPhaseEffectN = 20), list(value = "2", simPhaseName = "treat", simPhaseEffectSimple = 5,
       simPhaseEffectInteraction = 0, simPhaseEffectN = 20), list(
-      simPhaseName = "post", simPhaseEffectSimple = 5, simPhaseEffectInteraction = -0.1,
+      value = "3", simPhaseName = "post", simPhaseEffectSimple = 5, simPhaseEffectInteraction = -0.1,
       simPhaseEffectN = 20))
   set.seed(1)
   results <- runAnalysis("Treatment", NULL, options)

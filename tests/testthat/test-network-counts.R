@@ -83,11 +83,11 @@ test_that("native optional counts stay unscaled while connection sums use displa
       options$networkConnectionMaximum <- maximum
       options$networkConnectionCounts <- enabled
       options$problems <- lapply(seq_len(nrow(nodes)), function(i)
-        list(problemName = nodes$name[i],
+        list(value = as.character(i), problemName = nodes$name[i],
              problemSeverity = if (is.na(nodes$strength[i])) 0 else nodes$strength[i],
              problemSeverityRated = !is.na(nodes$strength[i])))
       connections <- lapply(seq_len(nrow(edges)), function(i)
-        list(connectionFrom = edges$from[i], connectionTo = edges$to[i],
+        list(value = as.character(i), connectionFrom = edges$from[i], connectionTo = edges$to[i],
              connectionStrength = edges$weight[i]))
       options$connectionList <- list(list(name = "Baseline", connections = connections,
         allConnections = FALSE, allConnectionStrengths = list(),

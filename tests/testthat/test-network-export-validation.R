@@ -8,12 +8,13 @@
   options$networkExportSession <- "native-blocked-export"
   options$networkSeverityMaximum <- 1
   options$networkConnectionMaximum <- 1
-  options$problems <- list(list(problemName = "A", problemSeverity = .8),
-                           list(problemName = "B", problemSeverity = .2))
+  options$problems <- list(
+    list(value = "1", problemName = "A", problemSeverity = .8, problemSeverityRated = TRUE),
+    list(value = "2", problemName = "B", problemSeverity = .2, problemSeverityRated = TRUE))
   options$connectionList <- list(list(name = "Assessment", allConnections = FALSE,
     allConnectionStrengths = list(), centrality = TRUE, plotNetwork = FALSE,
     edgeWeightTable = TRUE, connections = list(
-      list(connectionFrom = "A", connectionTo = "B", connectionStrength = -.7))))
+      list(value = "1", connectionFrom = "A", connectionTo = "B", connectionStrength = -.7))))
   options
 }
 

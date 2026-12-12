@@ -10,8 +10,8 @@
   options$simDependentSd <- .4
   options$simTimeEffect <- -.2
   options$simPhaseEffects <- list(
-    list(simPhaseName = "Zulu baseline", simPhaseEffectSimple = 0, simPhaseEffectInteraction = 0, simPhaseEffectN = 20),
-    list(simPhaseName = "Active treatment", simPhaseEffectSimple = 2, simPhaseEffectInteraction = -.1, simPhaseEffectN = 25))
+    list(value = "1", simPhaseName = "Zulu baseline", simPhaseEffectSimple = 0, simPhaseEffectInteraction = 0, simPhaseEffectN = 20),
+    list(value = "2", simPhaseName = "Active treatment", simPhaseEffectSimple = 2, simPhaseEffectInteraction = -.1, simPhaseEffectN = 25))
   options$plotData <- options$plotAnalysis <- TRUE
   options$coefficientsTable <- options$autocorrelationTable <- TRUE
   options$phaseComparisons <- options$phaseSummary <- TRUE
@@ -94,9 +94,8 @@ test_that("invalid simulation settings fail with actionable messages before gene
   options <- base; options$simPhaseEffects[[1]] <- 1
   expect_error(simulate(options), "Complete the settings")
   options <- base; options$simTimeEffectAutocorrelation <- 1
-  result <- jaspTools::runAnalysis("Treatment", NULL, options, view = FALSE)
-  expect_identical(result$status, "validationError")
-  expect_match(result$results$errorMessage, "greater than -1 and less than 1")
+  expect_error(jaspTools::runAnalysis("Treatment", NULL, options, view = FALSE),
+               "simTimeEffectAutocorrelation: The value must be &gt; -1 and &lt; 1", fixed = TRUE)
 })
 
 test_that("simulation size is limited across phases before generating observations", {

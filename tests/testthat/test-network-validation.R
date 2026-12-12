@@ -183,14 +183,20 @@ test_that("native Network stops ambiguous identifiers before creating keyed resu
     options <- jaspTools::analysisOptions("Network")
     fixture <- .netValidationOptions()
     for (key in names(fixture)) options[[key]] <- fixture[[key]]
+    for (i in seq_along(options$problems)) {
+      options$problems[[i]]$value <- as.character(i)
+      options$problems[[i]]$problemSeverityRated <- TRUE
+    }
     options$enableIntroText <- FALSE
     options$networkSavePath <- ""
     options$networkExportSession <- "native-network-validation"
     options$connectionList[[1L]]$plotNetwork <- FALSE
     options$connectionList[[1L]]$centrality <- FALSE
     options$connectionList[[1L]]$edgeWeightTable <- FALSE
+    options$connectionList[[1L]]$connections[[1L]]$value <- "1"
     if (kind == "problem") {
       options$problems[[2L]]$problemName <- " A "
+      options$connectionList[[1L]]$connections[[1L]]$connectionTo <- "C"
       message <- "Problem names must be unique"
     } else if (kind == "assessment") {
       options$connectionList[[2L]] <- options$connectionList[[1L]]
@@ -198,10 +204,14 @@ test_that("native Network stops ambiguous identifiers before creating keyed resu
       message <- "Assessment names must be unique"
     } else if (kind == "connection") {
       options$connectionList[[1L]]$connections[[2L]] <- .netValidationEdge(weight = 0)
+      options$connectionList[[1L]]$connections[[2L]]$value <- "2"
       message <- "more than one connection"
     } else {
       options$connectionList[[1L]]$connections[[1L]]$connectionStrength <- 100
-      message <- "outside the selected connection scale"
+      # The form rejects this range before the backend can validate the raw options.
+      expect_error(jaspTools::runAnalysis("Network", NULL, options, view = FALSE),
+                   "connectionStrength: The value must be &#8805; -1 and &#8804; 1", fixed = TRUE)
+      next
     }
     result <- jaspTools::runAnalysis("Network", NULL, options, view = FALSE)
     expect_identical(result$status, "validationError")
