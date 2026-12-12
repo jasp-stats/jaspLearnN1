@@ -23,12 +23,14 @@
   options$plotSeverityAlpha <- FALSE
   nodes <- .netZeroNodes()
   options$problems <- lapply(seq_len(nrow(nodes)), function(i)
-    list(problemName = nodes$name[i], problemSeverity = nodes$strength[i]))
+    list(value = as.character(i), problemName = nodes$name[i], problemSeverity = nodes$strength[i],
+         problemSeverityRated = TRUE))
   connections <- lapply(seq_len(nrow(edges)), function(i)
-    list(connectionFrom = edges$from[i], connectionTo = edges$to[i], connectionStrength = edges$weight[i]))
+    list(value = as.character(i), connectionFrom = edges$from[i], connectionTo = edges$to[i],
+         connectionStrength = edges$weight[i]))
   strengths <- lapply(nodes$name, function(from)
-    list(targets = lapply(nodes$name, function(to)
-      list(connectionStrength = sum(edges$weight[edges$from == from & edges$to == to])))))
+    list(value = from, targets = lapply(nodes$name, function(to)
+      list(value = to, connectionStrength = sum(edges$weight[edges$from == from & edges$to == to])))))
   options$connectionList <- list(list(name = "Time 1", connections = connections,
     allConnections = allMode, allConnectionStrengths = strengths,
     plotNetwork = TRUE, centrality = TRUE, edgeWeightTable = TRUE))

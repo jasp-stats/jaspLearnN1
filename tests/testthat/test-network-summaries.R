@@ -16,9 +16,11 @@
   options$networkSavePath <- ""
   nodes <- .netSummaryNodes()
   options$problems <- lapply(seq_len(nrow(nodes)), function(i)
-    list(problemName = nodes$name[i], problemSeverity = nodes$strength[i]))
+    list(value = as.character(i), problemName = nodes$name[i], problemSeverity = nodes$strength[i],
+         problemSeverityRated = TRUE))
   connections <- lapply(seq_len(nrow(edges)), function(i)
-    list(connectionFrom = edges$from[i], connectionTo = edges$to[i], connectionStrength = edges$weight[i]))
+    list(value = as.character(i), connectionFrom = edges$from[i], connectionTo = edges$to[i],
+         connectionStrength = edges$weight[i]))
   # Keep the legacy option key: saved analyses use centrality, not the new label.
   options$connectionList <- list(list(name = "Time 1", connections = connections,
     allConnections = FALSE, allConnectionStrengths = list(),
@@ -142,9 +144,9 @@ test_that("manual and all-connections inputs give the same connection summaries"
   nodes <- .netSummaryNodes()$name
   options$connectionList[[1L]]$allConnections <- TRUE
   options$connectionList[[1L]]$allConnectionStrengths <- lapply(nodes, function(from)
-    list(targets = lapply(nodes, function(to) {
+    list(value = from, targets = lapply(nodes, function(to) {
       selected <- edges$from == from & edges$to == to
-      list(connectionStrength = sum(edges$weight[selected]))
+      list(value = to, connectionStrength = sum(edges$weight[selected]))
     })))
   allMode <- .netSummaryRun(options)
   expect_identical(allMode$status, "complete")
@@ -153,7 +155,7 @@ test_that("manual and all-connections inputs give the same connection summaries"
   expect_length(.netSummaryTable(allMode, "edgeWeightTableContainer")$data, 12L)
 
   options$connectionList[[1L]]$allConnectionStrengths <- lapply(nodes, function(from)
-    list(targets = lapply(nodes, function(to) list(connectionStrength = 0))))
+    list(value = from, targets = lapply(nodes, function(to) list(value = to, connectionStrength = 0))))
   allZero <- .netSummaryRun(options)
   expect_identical(allZero$status, "complete")
   .netSummaryExpectRows(.netSummaryRows(.netSummaryTable(allZero)),

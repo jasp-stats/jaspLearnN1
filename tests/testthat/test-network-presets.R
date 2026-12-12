@@ -24,11 +24,15 @@
   options$networkSeverityMaximum <- 10L
   options$networkConnectionMaximum <- 100L
   options$networkConnectionInput <- "magnitude"
-  options$problems <- list(list(problemName = "A", problemDescription = "First definition", problemSeverity = .8),
-                           list(problemName = "B", problemDescription = "", problemSeverity = .2),
-                           list(problemName = "C", problemDescription = "Third definition", problemSeverity = .5))
+  options$problems <- list(
+    list(value = "1", problemName = "A", problemDescription = "First definition", problemSeverity = .8,
+         problemSeverityRated = TRUE),
+    list(value = "2", problemName = "B", problemDescription = "", problemSeverity = .2,
+         problemSeverityRated = TRUE),
+    list(value = "3", problemName = "C", problemDescription = "Third definition", problemSeverity = .5,
+         problemSeverityRated = TRUE))
   options$connectionList <- list(list(name = "Assessment", connections = list(
-    list(connectionFrom = "A", connectionTo = "B", connectionStrength = .5)),
+    list(value = "1", connectionFrom = "A", connectionTo = "B", connectionStrength = .5)),
     allConnections = FALSE, allConnectionStrengths = list(),
     plotNetwork = FALSE, centrality = TRUE, edgeWeightTable = TRUE))
   options
@@ -224,6 +228,8 @@ test_that("a valid preset preview remains available to repair invalid current pr
   options <- .netPresetOptions()
   options$networkPresetLoadPath <- path
   options$problems[[2]]$problemName <- options$problems[[1]]$problemName
+  # Keep endpoints valid so the test reaches the duplicate-name check.
+  options$connectionList[[1L]]$connections[[1L]]$connectionTo <- "C"
   output <- .netPresetRun(options)
   expect_false(identical(output$result$status, "complete"))
   expect_equal(unlist(output$recorded$initialSources$names), c("Z problem", "A problem", "Énergie"))

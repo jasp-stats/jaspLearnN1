@@ -6,6 +6,8 @@
 }
 
 .netNodesOccasion <- function(name = "Time 1", connections = list(.netNodesEdge())) {
+  for (i in seq_along(connections))
+    connections[[i]]$value <- as.character(i)
   list(name = name, connections = connections, allConnections = FALSE,
        allConnectionStrengths = list(), plotNetwork = TRUE,
        centrality = TRUE, edgeWeightTable = TRUE)
@@ -16,9 +18,10 @@
   options$enableIntroText <- FALSE
   options$networkSavePath <- ""
   options$networkExportSession <- "native-network-nodes"
-  options$problems <- list(list(problemName = "A", problemSeverity = .8),
-                           list(problemName = "B", problemSeverity = .2),
-                           list(problemName = "C", problemSeverity = .5))
+  options$problems <- list(
+    list(value = "1", problemName = "A", problemSeverity = .8, problemSeverityRated = TRUE),
+    list(value = "2", problemName = "B", problemSeverity = .2, problemSeverityRated = TRUE),
+    list(value = "3", problemName = "C", problemSeverity = .5, problemSeverityRated = TRUE))
   options$connectionList <- list(.netNodesOccasion(connections = connections))
   options$plotLayout <- layout
   options$plotSeverityFill <- options$plotSeveritySize <- TRUE
@@ -68,6 +71,10 @@
   output <- .netNodesOutput(result, "networkPlotContainer", occasion)
   expect_identical(output$status, "complete")
   plot <- result$state$figures[[output$data]]$obj
+  .netNodesExpectPlotData(plot, options)
+}
+
+.netNodesExpectPlotData <- function(plot, options) {
   nodes <- .netNodesAttributes(options)
   expect_setequal(plot$data$name, nodes$name)
   expect_equal(plot$data$strength[match(nodes$name, plot$data$name)], nodes$strength)
@@ -101,7 +108,7 @@ test_that("network centrality retains isolates and uses only specified directed 
 })
 
 test_that("native networks keep an unconnected problem in plots and centrality", {
-  for (layout in c("linear", "sugiyama", "fr")) {
+  for (layout in c("linear", "sugiyama")) {
     options <- .netNodesOptions(layout = layout)
     result <- .netNodesRun(options)
     expect_identical(result$status, "complete")
@@ -120,7 +127,7 @@ test_that("native networks keep an unconnected problem in plots and centrality",
 })
 
 test_that("an explicitly empty edge list produces a valid all-isolate network", {
-  for (layout in c("linear", "sugiyama", "fr")) {
+  for (layout in c("linear", "sugiyama")) {
     options <- .netNodesOptions(connections = list(), layout = layout)
     result <- .netNodesRun(options)
     expect_identical(result$status, "complete")
@@ -135,6 +142,18 @@ test_that("an explicitly empty edge list produces a valid all-isolate network", 
     expect_length(edges$data, 0L)
     expect_setequal(vapply(edges$schema$fields, `[[`, character(1), "name"),
                      c("from", "to", "weight"))
+  }
+})
+
+test_that("the legacy Fruchterman-Reingold plot retains unconnected problems", {
+  for (connections in list(list(.netNodesEdge()), list())) {
+    options <- .netNodesOptions(connections, layout = "fr")
+    edges <- .netNodesEdges(connections)
+    plot <- .netNodesFunction(".ln1NetCreateNetworkPlotFill")(edges, .netNodesAttributes(options), options)
+    graph <- .netNodesExpectPlotData(plot, options)
+    expect_equal(igraph::ecount(graph), length(connections))
+    if (length(connections))
+      expect_equal(as.vector(igraph::ends(graph, igraph::E(graph), names = TRUE)), c("A", "B"))
   }
 })
 
@@ -159,8 +178,9 @@ test_that("a fully connected two-node network keeps its original numerical resul
 test_that("all-connections mode retains zero ratings without plotting arrows", {
   options <- .netNodesOptions(connections = list())
   options$connectionList[[1L]]$allConnections <- TRUE
-  options$connectionList[[1L]]$allConnectionStrengths <- lapply(seq_len(3L), function(i)
-    list(targets = lapply(seq_len(3L), function(j) list(connectionStrength = 0))))
+  nodes <- .netNodesAttributes(options)$name
+  options$connectionList[[1L]]$allConnectionStrengths <- lapply(nodes, function(from)
+    list(value = from, targets = lapply(nodes, function(to) list(value = to, connectionStrength = 0))))
   expect_true(.netNodesFunction(".ln1NetEdgelistReady")(options$connectionList[[1L]], c("A", "B", "C")))
   result <- .netNodesRun(options)
   expect_identical(result$status, "complete")
